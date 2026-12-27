@@ -1,0 +1,177 @@
+{
+  "model_path": "/home/zilyass/Desktop/pedestrian_crosswalk_ai/models/best.pt",
+  "imgsz": 512,
+  "detection_test_standard": {
+    "mAP50": 0.7148,
+    "mAP50_95": 0.4812,
+    "precision": 0.8032,
+    "recall": 0.6108
+  },
+  "detection_test_hard": {
+    "mAP50": 0.435,
+    "mAP50_95": 0.1815,
+    "precision": 0.5905,
+    "recall": 0.4315
+  },
+  "recommended_conf": 0.25,
+  "occupancy_recommended": {
+    "threshold": 0.25,
+    "accuracy": 0.8202,
+    "precision": 0.9286,
+    "recall": 0.7845,
+    "f1": 0.8505,
+    "tp": 91,
+    "tn": 55,
+    "fp": 7,
+    "fn": 25,
+    "total": 178
+  },
+  "occupancy_by_threshold": {
+    "0.25": {
+      "threshold": 0.25,
+      "accuracy": 0.8202,
+      "precision": 0.9286,
+      "recall": 0.7845,
+      "f1": 0.8505,
+      "tp": 91,
+      "tn": 55,
+      "fp": 7,
+      "fn": 25,
+      "total": 178
+    },
+    "0.30": {
+      "threshold": 0.3,
+      "accuracy": 0.809,
+      "precision": 0.9556,
+      "recall": 0.7414,
+      "f1": 0.835,
+      "tp": 86,
+      "tn": 58,
+      "fp": 4,
+      "fn": 30,
+      "total": 178
+    },
+    "0.35": {
+      "threshold": 0.35,
+      "accuracy": 0.7978,
+      "precision": 0.9651,
+      "recall": 0.7155,
+      "f1": 0.8218,
+      "tp": 83,
+      "tn": 59,
+      "fp": 3,
+      "fn": 33,
+      "total": 178
+    },
+    "0.40": {
+      "threshold": 0.4,
+      "accuracy": 0.7865,
+      "precision": 0.9643,
+      "recall": 0.6983,
+      "f1": 0.81,
+      "tp": 81,
+      "tn": 59,
+      "fp": 3,
+      "fn": 35,
+      "total": 178
+    },
+    "0.45": {
+      "threshold": 0.45,
+      "accuracy": 0.7978,
+      "precision": 1.0,
+      "recall": 0.6897,
+      "f1": 0.8163,
+      "tp": 80,
+      "tn": 62,
+      "fp": 0,
+      "fn": 36,
+      "total": 178
+    },
+    "0.50": {
+      "threshold": 0.5,
+      "accuracy": 0.7809,
+      "precision": 1.0,
+      "recall": 0.6638,
+      "f1": 0.7979,
+      "tp": 77,
+      "tn": 62,
+      "fp": 0,
+      "fn": 39,
+      "total": 178
+    }
+  },
+  "sample_predictions": [
+    {
+      "file": "01_kitti_occupied_full.jpg",
+      "source": "kt_s0_0003.jpg",
+      "use_roi": false,
+      "status": "OCCUPE",
+      "pedestrian_count": 1,
+      "in_zone_count": 1,
+      "max_confidence": 0.849
+    },
+    {
+      "file": "02_kitti_occupied_roi.jpg",
+      "source": "kt_s0_0044.jpg",
+      "use_roi": true,
+      "status": "OCCUPE",
+      "pedestrian_count": 1,
+      "in_zone_count": 1,
+      "max_confidence": 0.8895
+    },
+    {
+      "file": "03_pennfudan_occupied_full.jpg",
+      "source": "pf_FudanPed00003.png",
+      "use_roi": false,
+      "status": "OCCUPE",
+      "pedestrian_count": 1,
+      "in_zone_count": 1,
+      "max_confidence": 0.8962
+    },
+    {
+      "file": "04_bristol_occupied_roi.jpg",
+      "source": "br_000790.jpg",
+      "use_roi": true,
+      "status": "ATTENTION",
+      "pedestrian_count": 2,
+      "in_zone_count": 0,
+      "max_confidence": 0.918
+    },
+    {
+      "file": "05_kitti_empty_full.jpg",
+      "source": "kt_s0_0039.jpg",
+      "use_roi": false,
+      "status": "VIDE",
+      "pedestrian_count": 0,
+      "in_zone_count": 0,
+      "max_confidence": 0.0
+    },
+    {
+      "file": "06_bristol_empty_full.jpg",
+      "source": "br_000795.jpg",
+      "use_roi": false,
+      "status": "VIDE",
+      "pedestrian_count": 0,
+      "in_zone_count": 0,
+      "max_confidence": 0.0
+    },
+    {
+      "file": "07_kitti_hard_full.jpg",
+      "source": "kt_s0_0009.jpg",
+      "use_roi": false,
+      "status": "OCCUPE",
+      "pedestrian_count": 10,
+      "in_zone_count": 10,
+      "max_confidence": 0.8294
+    },
+    {
+      "file": "08_kitti_hard_full.jpg",
+      "source": "kt_s0_0031.jpg",
+      "use_roi": false,
+      "status": "OCCUPE",
+      "pedestrian_count": 3,
+      "in_zone_count": 3,
+      "max_confidence": 0.7266
+    }
+  ]
+}

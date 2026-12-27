@@ -1,0 +1,22 @@
+[
+  {
+    "status": "VIDE",
+    "status_darija": "Crosswalk khawi",
+    "alert_level": "VOIE_LIBRE",
+    "occupied": false,
+    "pedestrian_count": 0,
+    "in_zone_count": 0,
+    "max_confidence": 0.0,
+    "confidence_threshold": 0.25,
+    "use_roi": false,
+    "roi_norm": null,
+    "image_size": {
+      "width": 1242,
+      "height": 375
+    },
+    "inference_ms": 67.35,
+    "detections": [],
+    "source": "/home/zilyass/Desktop/crosswalk_dataset/clean_dataset/test/images/kt_s0_0039.jpg",
+    "annotated_output": "results/smoke_cli_empty/kt_s0_0039_annotated.jpg"
+  }
+]

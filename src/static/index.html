@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedestrian &amp; Crosswalk Occupancy AI</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --border: #263148;
+      --text: #eef2f7;
+      --muted: #93a1b8;
+      --red: #ff3b30;
+      --red-bg: rgba(255, 59, 48, 0.14);
+      --orange: #ffa500;
+      --orange-bg: rgba(255, 165, 0, 0.14);
+      --green: #38c84a;
+      --green-bg: rgba(56, 200, 74, 0.14);
+      --accent: #4f8cff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #131b2e 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: #dbe4f3;
+    }
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      background: var(--surface-2);
+    }
+    .dropzone:hover, .dropzone.drag {
+      border-color: var(--accent);
+      background: rgba(79, 140, 255, 0.08);
+    }
+    .dropzone p { margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; }
+    .controls {
+      margin-top: 16px;
+      display: grid;
+      gap: 14px;
+    }
+    .control-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: #d3dced;
+      margin-bottom: 6px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .toggle {
+      display: flex;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .toggle button {
+      flex: 1;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      background: transparent;
+      transition: 0.15s;
+    }
+    .toggle button.active {
+      background: var(--accent);
+      color: white;
+    }
+    .samples {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .sample-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sample-btn:hover { border-color: var(--accent); background: rgba(79, 140, 255, 0.1); }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .tag.pos { background: var(--red-bg); color: #ff7a72; }
+    .tag.neg { background: var(--green-bg); color: #67e378; }
+    .status-card {
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .status-card.stop { background: var(--red-bg); border-color: rgba(255, 59, 48, 0.45); }
+    .status-card.attention { background: var(--orange-bg); border-color: rgba(255, 165, 0, 0.45); }
+    .status-card.clear { background: var(--green-bg); border-color: rgba(56, 200, 74, 0.45); }
+    .status-title { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
+    .status-sub { font-size: 0.88rem; color: #d6deea; margin-top: 2px; }
+    .status-stats {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .viewer {
+      background: #080b11;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+    .viewer img {
+      max-width: 100%;
+      max-height: 540px;
+      border-radius: 8px;
+      display: block;
+    }
+    .placeholder { color: var(--muted); font-size: 0.92rem; padding: 40px 16px; text-align: center; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.85rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Pedestrian &amp; Crosswalk Occupancy AI</h1>
+        <div class="subtitle">Détection de piétons YOLOv8n &bull; Statut du passage piéton : <b>3amr (OCCUPE)</b> / <b>khawi (VIDE)</b></div>
+      </div>
+    </header>
+
+    <div class="metrics-bar" id="metricsBar">
+      <div class="metric-card"><div class="metric-label">Test mAP@50</div><div class="metric-val" id="mMapStd">—</div></div>
+      <div class="metric-card"><div class="metric-label">Test Hard mAP@50</div><div class="metric-val" id="mMapHard">—</div></div>
+      <div class="metric-card"><div class="metric-label">Occupancy Accuracy</div><div class="metric-val" id="mOccAcc">—</div></div>
+      <div class="metric-card"><div class="metric-label">Occupancy F1</div><div class="metric-val" id="mOccF1">—</div></div>
+    </div>
+
+    <div class="layout">
+      <aside class="panel">
+        <h2>1. Importer une image</h2>
+        <div class="dropzone" id="dropzone">
+          <strong>Glisser-déposer ou cliquer</strong>
+          <p>JPG, PNG, WEBP (scène routière / passage piéton)</p>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+        </div>
+
+        <div class="controls">
+          <div class="control-row">
+            <label><span>Seuil de confiance</span><span id="confVal">0.35</span></label>
+            <input type="range" id="confSlider" min="0.10" max="0.85" step="0.05" value="0.35" />
+          </div>
+
+          <div class="control-row">
+            <label><span>Mode d'analyse</span></label>
+            <div class="toggle">
+              <button id="modeFull" class="active" type="button">Scène complète</button>
+              <button id="modeRoi" type="button">Zone Crosswalk (ROI)</button>
+            </div>
+          </div>
+        </div>
+
+        <h2 style="margin-top: 20px;">2. Tester avec un exemple</h2>
+        <div class="samples" id="samplesList">
+          <div class="placeholder" style="padding:12px;">Chargement des exemples...</div>
+        </div>
+      </aside>
+
+      <main class="panel">
+        <div class="status-card" id="statusCard">
+          <div>
+            <div class="status-title" id="statusTitle">En attente d'une image</div>
+            <div class="status-sub" id="statusSub">Choisissez un exemple à gauche ou importez une photo routière.</div>
+          </div>
+          <div class="status-stats" id="statusStats"></div>
+        </div>
+
+        <div class="viewer" id="viewer">
+          <div class="placeholder">L'image annotée (bounding boxes + statut) s'affichera ici.</div>
+        </div>
+
+        <div id="tableWrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Classe</th>
+                <th>Confiance</th>
+                <th>Bounding Box [x1, y1, x2, y2]</th>
+                <th>Dans la zone</th>
+              </tr>
+            </thead>
+            <tbody id="detBody"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      useRoi: false,
+      lastFile: null,
+      lastSampleId: null,
+    };
+
+    const confSlider = document.getElementById("confSlider");
+    const confVal = document.getElementById("confVal");
+    const modeFull = document.getElementById("modeFull");
+    const modeRoi = document.getElementById("modeRoi");
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+
+    async function loadMetrics() {
+      try {
+        const res = await fetch("/api/metrics");
+        const m = await res.json();
+        if (m.available) {
+          document.getElementById("mMapStd").textContent = (m.detection_test_standard.mAP50 * 100).toFixed(1) + "%";
+          document.getElementById("mMapHard").textContent = (m.detection_test_hard.mAP50 * 100).toFixed(1) + "%";
+          document.getElementById("mOccAcc").textContent = (m.occupancy_recommended.accuracy * 100).toFixed(1) + "%";
+          document.getElementById("mOccF1").textContent = (m.occupancy_recommended.f1 * 100).toFixed(1) + "%";
+          if (m.recommended_conf) {
+            confSlider.value = m.recommended_conf.toFixed(2);
+            confVal.textContent = confSlider.value;
+          }
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    async function loadSamples() {
+      const list = document.getElementById("samplesList");
+      try {
+        const res = await fetch("/api/samples");
+        const items = await res.json();
+        list.innerHTML = "";
+        items.forEach((s) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sample-btn";
+          const cls = s.ground_truth === "OCCUPE" ? "pos" : "neg";
+          btn.innerHTML = `<span>${s.label}</span><span class="tag ${cls}">${s.ground_truth}</span>`;
+          btn.onclick = () => {
+            state.lastFile = null;
+            state.lastSampleId = s.id;
+            runPredict();
+          };
+          list.appendChild(btn);
+        });
+      } catch (e) {
+        list.innerHTML = `<div class="placeholder">Erreur chargement exemples.</div>`;
+      }
+    }
+
+    async function runPredict() {
+      if (!state.lastFile && !state.lastSampleId) return;
+      const statusTitle = document.getElementById("statusTitle");
+      const statusSub = document.getElementById("statusSub");
+      statusTitle.textContent = "Analyse en cours...";
+      statusSub.textContent = "Inférence YOLOv8n...";
+
+      const fd = new FormData();
+      fd.append("conf", confSlider.value);
+      fd.append("use_roi", state.useRoi ? "true" : "false");
+      if (state.lastFile) {
+        fd.append("file", state.lastFile);
+      } else {
+        fd.append("sample_id", state.lastSampleId);
+      }
+
+      try {
+        const res = await fetch("/api/predict", { method: "POST", body: fd });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        renderResult(data);
+      } catch (err) {
+        statusTitle.textContent = "Erreur";
+        statusSub.textContent = String(err);
+      }
+    }
+
+    function renderResult(data) {
+      const card = document.getElementById("statusCard");
+      card.classList.remove("stop", "attention", "clear");
+      if (data.alert_level === "STOP") {
+        card.classList.add("stop");
+        document.getElementById("statusTitle").textContent = "CROSSWALK OCCUPE (3amr) — STOP";
+      } else if (data.alert_level === "ATTENTION") {
+        card.classList.add("attention");
+        document.getElementById("statusTitle").textContent = "ATTENTION — Piéton proche";
+      } else {
+        card.classList.add("clear");
+        document.getElementById("statusTitle").textContent = "CROSSWALK VIDE (khawi) — VOIE LIBRE";
+      }
+
+      document.getElementById("statusSub").textContent =
+        `${data.status_darija} • Source: ${data.source_name} • Mode: ${data.use_roi ? "Zone Crosswalk (ROI)" : "Scène complète"}`;
+
+      document.getElementById("statusStats").innerHTML =
+        `<span>Piétons: ${data.pedestrian_count}</span>` +
+        (data.use_roi ? `<span>In Zone: ${data.in_zone_count}</span>` : "") +
+        `<span>${data.inference_ms.toFixed(0)} ms</span>`;
+
+      document.getElementById("viewer").innerHTML = `<img src="${data.annotated_image_b64}" alt="Annotated result" />`;
+
+      const wrap = document.getElementById("tableWrap");
+      const tbody = document.getElementById("detBody");
+      tbody.innerHTML = "";
+      if (data.detections && data.detections.length > 0) {
+        wrap.style.display = "block";
+        data.detections.forEach((d, idx) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${idx + 1}</td>
+            <td>${d.class_name}</td>
+            <td>${(d.confidence * 100).toFixed(1)}%</td>
+            <td>[${d.bbox.join(", ")}]</td>
+            <td>${d.in_crosswalk ? "Oui" : "Non"}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } else {
+        wrap.style.display = "none";
+      }
+    }
+
+    confSlider.addEventListener("input", () => {
+      confVal.textContent = Number(confSlider.value).toFixed(2);
+    });
+    confSlider.addEventListener("change", runPredict);
+
+    modeFull.addEventListener("click", () => {
+      state.useRoi = false;
+      modeFull.classList.add("active");
+      modeRoi.classList.remove("active");
+      runPredict();
+    });
+    modeRoi.addEventListener("click", () => {
+      state.useRoi = true;
+      modeRoi.classList.add("active");
+      modeFull.classList.remove("active");
+      runPredict();
+    });
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("drag"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("drag");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        state.lastFile = e.dataTransfer.files[0];
+        state.lastSampleId = null;
+        runPredict();
+      }
+    });
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files && fileInput.files[0]) {
+        state.lastFile = fileInput.files[0];
+        state.lastSampleId = null;
+        runPredict();
+      }
+    });
+
+    loadMetrics();
+    loadSamples();
+  </script>
+</body>
+</html>

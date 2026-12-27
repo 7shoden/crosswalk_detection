@@ -1,0 +1,39 @@
+[
+  {
+    "status": "OCCUPE",
+    "status_darija": "Crosswalk 3amr",
+    "alert_level": "STOP",
+    "occupied": true,
+    "pedestrian_count": 1,
+    "in_zone_count": 1,
+    "max_confidence": 0.849,
+    "confidence_threshold": 0.25,
+    "use_roi": false,
+    "roi_norm": null,
+    "image_size": {
+      "width": 1224,
+      "height": 370
+    },
+    "inference_ms": 47.72,
+    "detections": [
+      {
+        "class_id": 0,
+        "class_name": "pedestrian",
+        "confidence": 0.849,
+        "bbox": [
+          435.3,
+          136.8,
+          523.6,
+          302.4
+        ],
+        "foot_point": [
+          479.5,
+          302.4
+        ],
+        "in_crosswalk": true
+      }
+    ],
+    "source": "/home/zilyass/Desktop/crosswalk_dataset/clean_dataset/test/images/kt_s0_0003.jpg",
+    "annotated_output": "results/smoke_cli_occ/kt_s0_0003_annotated.jpg"
+  }
+]
