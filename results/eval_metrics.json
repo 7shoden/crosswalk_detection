@@ -1,5 +1,5 @@
 {
-  "model_path": "/home/zilyass/Desktop/pedestrian_crosswalk_ai/models/best.pt",
+  "model_path": "/home/zilyass/Desktop/Projects_&_Tools/Crosswalk_AI/pedestrian_crosswalk_ai/models/best.pt",
   "imgsz": 512,
   "detection_test_standard": {
     "mAP50": 0.7148,

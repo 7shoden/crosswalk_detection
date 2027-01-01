@@ -151,7 +151,7 @@ def main() -> None:
     )
     hard_metrics = _extract_det_metrics(val_hard)
 
-    print("3/3 Evaluating binary crosswalk occupancy (3amr vs khawi) across thresholds...", flush=True)
+    print("3/3 Evaluating binary crosswalk occupancy (OCCUPE vs VIDE) across thresholds...", flush=True)
     occ_by_thr, recommended_conf = _evaluate_occupancy(
         model, DATASET_ROOT / "test", imgsz=DEFAULT_IMGSZ
     )

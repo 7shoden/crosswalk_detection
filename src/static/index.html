@@ -233,7 +233,7 @@
     <header>
       <div>
         <h1>Pedestrian &amp; Crosswalk Occupancy AI</h1>
-        <div class="subtitle">Détection de piétons YOLOv8n &bull; Statut du passage piéton : <b>3amr (OCCUPE)</b> / <b>khawi (VIDE)</b></div>
+        <div class="subtitle">Détection de piétons YOLOv8n &bull; Statut du crosswalk : <b>OCCUPÉ (STOP)</b> / <b>VIDE (VOIE LIBRE)</b></div>
       </div>
     </header>
 
@@ -392,17 +392,17 @@
       card.classList.remove("stop", "attention", "clear");
       if (data.alert_level === "STOP") {
         card.classList.add("stop");
-        document.getElementById("statusTitle").textContent = "CROSSWALK OCCUPE (3amr) — STOP";
+        document.getElementById("statusTitle").textContent = "CROSSWALK OCCUPÉ — STOP";
       } else if (data.alert_level === "ATTENTION") {
         card.classList.add("attention");
-        document.getElementById("statusTitle").textContent = "ATTENTION — Piéton proche";
+        document.getElementById("statusTitle").textContent = "ATTENTION — Piéton à proximité";
       } else {
         card.classList.add("clear");
-        document.getElementById("statusTitle").textContent = "CROSSWALK VIDE (khawi) — VOIE LIBRE";
+        document.getElementById("statusTitle").textContent = "CROSSWALK VIDE — VOIE LIBRE";
       }
 
       document.getElementById("statusSub").textContent =
-        `${data.status_darija} • Source: ${data.source_name} • Mode: ${data.use_roi ? "Zone Crosswalk (ROI)" : "Scène complète"}`;
+        `${data.status_label} • Source: ${data.source_name} • Mode: ${data.use_roi ? "Zone Crosswalk (ROI)" : "Scène complète"}`;
 
       document.getElementById("statusStats").innerHTML =
         `<span>Piétons: ${data.pedestrian_count}</span>` +

@@ -3,7 +3,7 @@
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATASET_ROOT = Path("/home/zilyass/Desktop/crosswalk_dataset/clean_dataset")
+DATASET_ROOT = PROJECT_ROOT.parent / "crosswalk_dataset" / "clean_dataset"
 DATA_YAML = DATASET_ROOT / "data.yaml"
 HARD_TEST_YAML = DATASET_ROOT / "data_hard_test.yaml"
 

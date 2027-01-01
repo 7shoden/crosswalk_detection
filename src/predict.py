@@ -28,7 +28,7 @@ def _default_conf() -> float:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Detect pedestrians and report crosswalk occupancy (3amr / khawi)."
+        description="Detect pedestrians and report crosswalk occupancy (OCCUPE / VIDE)."
     )
     parser.add_argument(
         "--source",
@@ -70,7 +70,7 @@ def _run_stream(analyzer: CrosswalkAnalyzer, source: str, out_dir: Path, conf: f
                 occupied_frames += 1
             if frame_idx % 30 == 0:
                 print(
-                    f"Frame {frame_idx}: {res['status']} ({res['status_darija']}) | "
+                    f"Frame {frame_idx}: {res['status']} ({res['status_label']}) | "
                     f"pietons={res['pedestrian_count']} | {res['inference_ms']:.1f} ms"
                 )
     finally:
@@ -119,7 +119,7 @@ def main() -> None:
         res["annotated_output"] = str(out_img)
         all_results.append(res)
         print(
-            f"{img_p.name}: {res['status']} ({res['status_darija']}) | "
+            f"{img_p.name}: {res['status']} ({res['status_label']}) | "
             f"pietons={res['pedestrian_count']} | in_zone={res['in_zone_count']} | "
             f"max_conf={res['max_confidence']:.2f} | {res['inference_ms']:.1f} ms -> {out_img.name}"
         )

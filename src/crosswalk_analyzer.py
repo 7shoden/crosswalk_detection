@@ -155,11 +155,11 @@ class CrosswalkAnalyzer:
         cv2.rectangle(canvas, (0, hud_h - 3), (w, hud_h), banner_accent, -1)
 
         if alert_level == "STOP":
-            main_text = "CROSSWALK OCCUPE (3amr) | STOP"
+            main_text = "CROSSWALK OCCUPE | STOP"
         elif alert_level == "ATTENTION":
-            main_text = "ATTENTION | Pieton qrib"
+            main_text = "ATTENTION | Pieton a proximite"
         else:
-            main_text = "CROSSWALK VIDE (khawi) | VOIE LIBRE"
+            main_text = "CROSSWALK VIDE | VOIE LIBRE"
 
         n_ped = status_info["pedestrian_count"]
         n_zone = status_info["in_zone_count"]
@@ -267,34 +267,34 @@ class CrosswalkAnalyzer:
         if not use_roi:
             if pedestrian_count > 0:
                 status = "OCCUPE"
-                status_darija = "Crosswalk 3amr"
+                status_label = "Crosswalk occupé"
                 alert_level = "STOP"
                 occupied = True
             else:
                 status = "VIDE"
-                status_darija = "Crosswalk khawi"
+                status_label = "Crosswalk vide"
                 alert_level = "VOIE_LIBRE"
                 occupied = False
         else:
             if in_zone_count > 0:
                 status = "OCCUPE"
-                status_darija = "Crosswalk 3amr"
+                status_label = "Crosswalk occupé"
                 alert_level = "STOP"
                 occupied = True
             elif pedestrian_count > 0:
                 status = "ATTENTION"
-                status_darija = "Pieton qrib men crosswalk"
+                status_label = "Piéton à proximité du crosswalk"
                 alert_level = "ATTENTION"
                 occupied = False
             else:
                 status = "VIDE"
-                status_darija = "Crosswalk khawi"
+                status_label = "Crosswalk vide"
                 alert_level = "VOIE_LIBRE"
                 occupied = False
 
         result_dict: dict[str, Any] = {
             "status": status,
-            "status_darija": status_darija,
+            "status_label": status_label,
             "alert_level": alert_level,
             "occupied": occupied,
             "pedestrian_count": pedestrian_count,
